@@ -1,65 +1,99 @@
-<!DOCTYPE html>
-<html lang="fr">
+﻿<!DOCTYPE html>
+<html lang="fr" class="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Torrent Studio Web - Gestionnaire BitTorrent</title>
-  <meta name="description" content="Torrent Studio Web - Gestionnaire BitTorrent — Application interactive et démonstration en ligne.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0f14' stroke='%2310b981' stroke-width='3'/%3E%3Cpath d='M32 14v24M20 27l12 12 12-12' fill='none' stroke='%2310b981' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M18 48h28' fill='none' stroke='%2334d399' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="fonts/fonts.css">
-  <!-- Moteur WebTorrent pour téléchargement navigateur -->
+  <meta name="theme-color" content="#070b14">
+  <title>Torrent Studio Web â€” Gestionnaire BitTorrent</title>
+  <meta name="description" content="Torrent Studio Web â€” Gestionnaire BitTorrent interactif et pont natif YggDex.">
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Moteur WebTorrent pour tÃ©lÃ©chargement navigateur -->
   <script src="https://cdn.jsdelivr.net/npm/webtorrent@latest/webtorrent.min.js"></script>
+  <link rel="icon" type="image/png" href="data:image/png;base64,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">
 
   <style>
     :root {
-      --bg-dark: #090d12;
-      --bg-card: #121820;
-      --bg-card-hover: #171f2a;
-      --bg-input: #0c1117;
+      color-scheme: dark;
+      --bg-dark: #070b14;
+      --bg-card: #0e1525;
+      --bg-card-hover: #141e34;
+      --bg-input: #0a101d;
       --border: #1e293b;
-      --border-hover: #334155;
-      
+      --border-hover: #3b527a;
+
       --accent: #10b981;
       --accent-glow: rgba(16, 185, 129, 0.25);
       --accent-hover: #34d399;
-      
+
       --blue: #38bdf8;
       --blue-glow: rgba(56, 189, 248, 0.25);
       --purple: #8b5cf6;
       --yellow: #f59e0b;
-      --red: #ef4444;
-      
+      --red: #f43f5e;
+
       --text-main: #f8fafc;
+      --text-secondary: #cbd5e1;
       --text-muted: #94a3b8;
-      --text-dim: #64748b;
-      
+      --text-dim: #94a3b8;
+
       --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 16px;
-      --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
+      --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --font-main: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-padding-top: 84px;
+      -webkit-font-smoothing: antialiased;
+    }
 
     body {
       background-color: var(--bg-dark);
       color: var(--text-main);
       font-family: var(--font-main);
+      font-size: 16px;
+      line-height: 1.5;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
-      background-image: 
-        radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.08) 0%, transparent 40%),
-        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.07) 0%, transparent 40%);
+      background-image:
+        radial-gradient(ellipse 75% 42% at 15% 0%, rgba(16, 185, 129, 0.08) 0%, transparent 55%),
+        radial-gradient(ellipse 65% 40% at 88% 8%, rgba(56, 189, 248, 0.07) 0%, transparent 50%);
+    }
+
+    ::selection {
+      background: #059669;
+      color: #fff;
+    }
+
+    :where(button, a, input, select, textarea):focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .icon-svg {
+      width: 1em;
+      height: 1em;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
     }
 
     header {
-      background: rgba(18, 24, 32, 0.85);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
+      background: rgba(7, 11, 20, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      box-shadow: inset 0 1px 0 rgba(16, 185, 129, 0.18), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
       position: sticky;
       top: 0;
       z-index: 50;
@@ -68,19 +102,20 @@
     .header-inner {
       max-width: 1440px;
       margin: 0 auto;
-      padding: 12px 24px;
+      padding: 0.75rem 1.5rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 1rem;
       flex-wrap: wrap;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 0.75rem;
       text-decoration: none;
+      border-radius: var(--radius-sm);
     }
 
     .brand-icon {
@@ -91,28 +126,33 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 20px var(--accent-glow);
+      box-shadow: 0 4px 18px var(--accent-glow);
       color: #fff;
+      flex-shrink: 0;
     }
 
     .brand-text h1 {
+      font-family: var(--font-display);
       font-size: 1.15rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+      font-weight: 700;
+      letter-spacing: -0.025em;
       color: #fff;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 0.5rem;
+      flex-wrap: wrap;
     }
 
     .brand-badge {
+      font-family: var(--font-main);
       font-size: 0.65rem;
       background: rgba(16, 185, 129, 0.15);
-      color: var(--accent);
-      padding: 2px 8px;
+      color: #34d399;
+      padding: 0.15rem 0.55rem;
       border-radius: 99px;
       font-weight: 700;
-      border: 1px solid rgba(16, 185, 129, 0.3);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      letter-spacing: 0.05em;
     }
 
     .brand-text p {
@@ -123,29 +163,38 @@
     .global-stats-pill {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 0.9rem;
       background: var(--bg-input);
       border: 1px solid var(--border);
-      padding: 6px 14px;
+      padding: 0.42rem 0.9rem;
       border-radius: 99px;
       font-size: 0.8rem;
       font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      flex-wrap: wrap;
     }
 
     .stat-metric {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 0.35rem;
     }
     .stat-metric.down { color: #38bdf8; font-weight: 600; }
     .stat-metric.up { color: #4ade80; font-weight: 600; }
-    .stat-metric.dht { color: var(--text-muted); }
+    .stat-metric.dht { color: var(--text-secondary); }
+
+    .header-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
 
     .nav-tabs {
       display: flex;
       align-items: center;
-      gap: 6px;
-      background: rgba(12, 17, 23, 0.6);
+      gap: 4px;
+      background: var(--bg-input);
       padding: 4px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border);
@@ -153,57 +202,63 @@
 
     .tab-btn {
       background: transparent;
-      border: none;
+      border: 1px solid transparent;
       color: var(--text-muted);
-      padding: 7px 14px;
+      padding: 0.45rem 0.85rem;
+      min-height: 36px;
       border-radius: var(--radius-sm);
+      font-family: var(--font-main);
       font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 7px;
-      transition: all 0.2s;
+      gap: 0.45rem;
+      transition: all 0.18s var(--ease-out);
     }
 
-    .tab-btn:hover {
+    .tab-btn:hover:not(.active) {
       color: var(--text-main);
-      background: rgba(255,255,255,0.04);
+      background: rgba(255, 255, 255, 0.04);
     }
 
     .tab-btn.active {
       color: #fff;
-      background: var(--bg-card);
-      border: 1px solid var(--border-hover);
+      background: var(--bg-card-hover);
+      border-color: var(--border-hover);
     }
 
     .tab-badge {
       background: var(--accent);
-      color: #064e3b;
+      color: #042f2e;
+      font-family: var(--font-mono);
       font-size: 0.7rem;
       font-weight: 800;
       padding: 1px 7px;
       border-radius: 99px;
+      font-variant-numeric: tabular-nums;
     }
 
     .back-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: rgba(56, 189, 248, 0.1);
-      color: #38bdf8;
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 7px 14px;
+      gap: 0.45rem;
+      min-height: 40px;
+      background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      padding: 0.45rem 0.9rem;
       border-radius: var(--radius-sm);
       font-size: 0.84rem;
       font-weight: 600;
       text-decoration: none;
-      transition: all 0.15s;
+      transition: all 0.16s var(--ease-out);
     }
     .back-btn:hover {
-      background: rgba(56, 189, 248, 0.2);
+      background: rgba(56, 189, 248, 0.22);
       color: #fff;
       border-color: #38bdf8;
+      transform: translateY(-1px);
     }
 
     /* Main Container */
@@ -211,39 +266,49 @@
       max-width: 1440px;
       width: 100%;
       margin: 0 auto;
-      padding: 20px 24px;
+      padding: 1.5rem;
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 1.15rem;
     }
 
-    /* Mode Dégradé Banner */
+    /* Mode Banner */
     .banner-mode {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(56, 189, 248, 0.1));
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(56, 189, 248, 0.09));
       border: 1px solid rgba(16, 185, 129, 0.3);
       border-radius: var(--radius-md);
-      padding: 14px 20px;
+      padding: 0.9rem 1.25rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 1rem;
       flex-wrap: wrap;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
     }
     .banner-mode strong { color: var(--accent-hover); }
+    .banner-mode code {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: #fbbf24;
+      padding: 0.1rem 0.4rem;
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
 
-    /* Validation Banner for Preselected Torrent */
+    /* Preselected Torrent Card */
     .preselected-card {
-      background: linear-gradient(135deg, rgba(217, 119, 6, 0.15), rgba(16, 185, 129, 0.15));
-      border: 2px solid #10b981;
+      background: linear-gradient(135deg, rgba(217, 119, 6, 0.12), rgba(16, 185, 129, 0.14));
+      border: 1.5px solid var(--accent);
       border-radius: var(--radius-lg);
-      padding: 20px 24px;
+      padding: 1.25rem 1.5rem;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      box-shadow: 0 10px 30px -5px rgba(16, 185, 129, 0.2);
-      animation: pulseIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      gap: 0.9rem;
+      box-shadow: 0 12px 30px -8px rgba(16, 185, 129, 0.22);
+      animation: pulseIn 0.28s var(--ease-out);
     }
     @keyframes pulseIn {
       from { transform: translateY(-8px); opacity: 0; }
@@ -253,92 +318,106 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 0.75rem;
       flex-wrap: wrap;
     }
     .preselected-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: #10b981;
-      color: #064e3b;
+      gap: 0.4rem;
+      background: var(--accent);
+      color: #042f2e;
       font-weight: 800;
-      font-size: 0.75rem;
-      padding: 4px 10px;
+      font-size: 0.74rem;
+      padding: 0.25rem 0.68rem;
       border-radius: 99px;
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }
     .preselected-title {
+      font-family: var(--font-display);
       font-size: 1.15rem;
       font-weight: 700;
       color: #fff;
+      word-break: break-word;
     }
     .preselected-meta {
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       color: var(--text-muted);
       display: flex;
-      gap: 14px;
+      gap: 0.85rem;
       flex-wrap: wrap;
     }
     .preselected-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 0.65rem;
       flex-wrap: wrap;
     }
     .btn-validate {
       background: linear-gradient(135deg, #10b981, #059669);
       color: #fff;
+      font-family: var(--font-main);
       font-weight: 700;
-      font-size: 0.95rem;
-      padding: 10px 22px;
+      font-size: 0.9rem;
+      padding: 0.62rem 1.25rem;
+      min-height: 42px;
       border-radius: var(--radius-sm);
       border: none;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      transition: all 0.15s;
-      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.35);
+      justify-content: center;
+      gap: 0.48rem;
+      text-decoration: none;
+      transition: all 0.16s var(--ease-out);
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.32);
     }
     .btn-validate:hover {
       background: linear-gradient(135deg, #34d399, #10b981);
       transform: translateY(-1px);
     }
     .btn-cancel {
-      background: #1e293b;
-      color: var(--text-muted);
+      background: var(--bg-card-hover);
+      color: var(--text-secondary);
       border: 1px solid var(--border);
-      padding: 10px 18px;
+      padding: 0.62rem 1.1rem;
+      min-height: 42px;
       border-radius: var(--radius-sm);
-      font-size: 0.88rem;
+      font-family: var(--font-main);
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
     }
-    .btn-cancel:hover { background: #334155; color: #fff; }
+    .btn-cancel:hover {
+      background: #1e293b;
+      border-color: var(--border-hover);
+      color: #fff;
+    }
 
     /* Tabs Content */
     .tab-content { display: none; }
-    .tab-content.active { display: block; animation: fadeIn 0.2s ease-out; }
+    .tab-content.active { display: block; animation: fadeIn 0.2s var(--ease-out); }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
     .section-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
+      margin-bottom: 1rem;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 0.85rem;
     }
 
     .section-title h2 {
-      font-size: 1.3rem;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
       font-weight: 700;
       letter-spacing: -0.02em;
     }
     .section-title p {
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       color: var(--text-muted);
       margin-top: 2px;
     }
@@ -346,7 +425,7 @@
     .controls-bar {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 0.75rem;
       flex-wrap: wrap;
     }
 
@@ -357,61 +436,70 @@
       border: 1px solid var(--border);
       padding: 3px;
       border-radius: var(--radius-sm);
+      gap: 2px;
     }
     .filter-pill {
       background: transparent;
       border: none;
       color: var(--text-muted);
-      padding: 5px 12px;
+      padding: 0.4rem 0.8rem;
+      min-height: 34px;
       border-radius: 6px;
-      font-size: 0.8rem;
+      font-family: var(--font-main);
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .filter-pill:hover:not(.active) {
+      color: var(--text-main);
     }
     .filter-pill.active {
       background: var(--accent);
-      color: #064e3b;
+      color: #042f2e;
     }
 
     /* Torrent List & Cards */
     .torrent-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 0.75rem;
     }
 
     .torrent-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 16px 20px;
+      padding: 1rem 1.25rem;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      transition: all 0.2s;
+      gap: 0.9rem;
+      transition: border-color 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out);
     }
     .torrent-card:hover {
       border-color: var(--border-hover);
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.5);
     }
 
     .card-top {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 16px;
+      gap: 1rem;
+      flex-wrap: wrap;
     }
     .torrent-info {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 0.85rem;
       flex: 1;
-      min-width: 0;
+      min-width: 220px;
     }
     .torrent-icon {
       width: 42px;
       height: 42px;
-      background: #1e293b;
+      background: var(--bg-card-hover);
+      border: 1px solid var(--border);
       border-radius: 10px;
       display: flex;
       align-items: center;
@@ -438,8 +526,10 @@
       font-size: 0.78rem;
       color: var(--text-muted);
       display: flex;
-      gap: 10px;
+      gap: 0.65rem;
       align-items: center;
+      flex-wrap: wrap;
+      font-variant-numeric: tabular-nums;
     }
 
     .status-badge {
@@ -448,15 +538,15 @@
       gap: 6px;
       font-size: 0.75rem;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 0.28rem 0.7rem;
       border-radius: 99px;
       flex-shrink: 0;
     }
-    .badge-downloading { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); }
-    .badge-seeding { background: rgba(74, 222, 128, 0.15); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.3); }
-    .badge-finished { background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); }
-    .badge-paused { background: rgba(148, 163, 184, 0.15); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.3); }
-    .badge-connecting { background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); }
+    .badge-downloading { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.32); }
+    .badge-seeding { background: rgba(74, 222, 128, 0.15); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.32); }
+    .badge-finished { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.32); }
+    .badge-paused { background: rgba(148, 163, 184, 0.15); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.32); }
+    .badge-connecting { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.32); }
 
     .card-middle {
       display: flex;
@@ -466,10 +556,10 @@
     .progress-track {
       width: 100%;
       height: 8px;
-      background: #0c1117;
+      background: var(--bg-input);
       border-radius: 99px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(148, 163, 184, 0.12);
     }
     .progress-fill {
       height: 100%;
@@ -482,16 +572,20 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
       font-size: 0.8rem;
       font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
     }
     .progress-left {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 1rem;
+      flex-wrap: wrap;
     }
     .progress-percent {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 700;
       color: #fff;
     }
@@ -500,56 +594,68 @@
     .progress-right {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 0.85rem;
       color: var(--text-muted);
+      flex-wrap: wrap;
     }
 
     .card-bottom {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      gap: 0.75rem;
+      padding-top: 0.7rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
       flex-wrap: wrap;
     }
     .card-actions-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 0.5rem;
       margin-left: auto;
+      flex-wrap: wrap;
     }
 
     .btn-sm {
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 0.78rem;
+      padding: 0.42rem 0.78rem;
+      min-height: 36px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-main);
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 0.38rem;
       border: 1px solid transparent;
-      transition: all 0.15s;
+      text-decoration: none;
+      transition: all 0.15s var(--ease-out);
     }
     .btn-save-files {
-      background: #10b981;
-      color: #064e3b;
+      background: var(--accent);
+      color: #042f2e;
       font-weight: 700;
     }
-    .btn-save-files:hover { background: #34d399; }
+    .btn-save-files:hover { background: var(--accent-hover); }
     .btn-action-pause {
-      background: #1e293b;
+      background: var(--bg-card-hover);
       color: var(--text-main);
       border-color: var(--border);
     }
-    .btn-action-pause:hover { background: #334155; }
-    .btn-action-del {
-      background: rgba(239, 68, 68, 0.15);
-      color: #f87171;
-      border-color: rgba(239, 68, 68, 0.3);
+    .btn-action-pause:hover {
+      background: #1e293b;
+      border-color: var(--border-hover);
     }
-    .btn-action-del:hover { background: #ef4444; color: #fff; }
+    .btn-action-del {
+      background: rgba(244, 63, 94, 0.14);
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.32);
+    }
+    .btn-action-del:hover {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
 
     /* Empty Box */
     .empty-box {
@@ -561,13 +667,20 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 0.65rem;
       color: var(--text-muted);
     }
     .empty-icon {
-      font-size: 2.5rem;
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.25);
       color: var(--accent);
-      margin-bottom: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.25rem;
     }
 
     /* Tab Ajouter */
@@ -575,49 +688,68 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 24px;
+      padding: 1.5rem;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 1.15rem;
       max-width: 800px;
     }
     .form-group {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 0.5rem;
     }
     .form-group label {
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 600;
-      color: #e2e8f0;
+      color: var(--text-secondary);
     }
     .form-control {
       background: var(--bg-input);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 10px 14px;
+      padding: 0.7rem 0.9rem;
       color: #fff;
       font-size: 0.9rem;
       font-family: var(--font-mono);
       outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
     .form-control:focus {
       border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
     }
 
     .toast {
       position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: #10b981;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: #059669;
       color: #fff;
-      padding: 12px 20px;
-      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.8rem 1.25rem;
+      border-radius: var(--radius-md);
       font-weight: 600;
       font-size: 0.9rem;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
       display: none;
       z-index: 2000;
+    }
+
+    @media (max-width: 768px) {
+      .header-inner { padding: 0.75rem 1rem; }
+      main { padding: 1rem; }
+      .global-stats-pill { width: 100%; justify-content: space-between; }
+      .card-actions-right { margin-left: 0; width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .back-btn:hover, .btn-validate:hover { transform: none !important; }
     }
   </style>
 </head>
@@ -626,8 +758,8 @@
   <header>
     <div class="header-inner">
       <a href="studio.html" class="brand">
-        <div class="brand-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
             <polyline points="7 10 12 15 17 10"></polyline>
             <line x1="12" y1="15" x2="12" y2="3"></line>
@@ -635,119 +767,138 @@
         </div>
         <div class="brand-text">
           <h1>Torrent Studio <span class="brand-badge">WEB EDITION</span></h1>
-          <p>Moteur WebTorrent Navigateur • Client Dégradé</p>
+          <p>Moteur WebTorrent Navigateur &bull; Client DÃ©gradÃ©</p>
         </div>
       </a>
 
-      <!-- Compteur live débit -->
       <div class="global-stats-pill">
-        <div class="stat-metric down" title="Vitesse globale de réception">
-          <span>↓</span>
+        <div class="stat-metric down" title="Vitesse globale de rÃ©ception">
+          <span>â†“</span>
           <span id="globalDlSpeed">0 Ko/s</span>
         </div>
         <div class="stat-metric up" title="Vitesse globale d'envoi">
-          <span>↑</span>
+          <span>â†‘</span>
           <span id="globalUlSpeed">0 Ko/s</span>
         </div>
-        <div class="stat-metric dht" title="Pairs WebRTC / DHT connectés">
+        <div class="stat-metric dht" title="Pairs WebRTC / DHT connectÃ©s">
           <span id="globalPeers">0 pairs</span>
         </div>
-        <div class="stat-metric" id="engineStatusMetric" title="Moteur de téléchargement" style="border-left: 1px solid rgba(255,255,255,0.1); padding-left: 10px;">
-          <span id="engineStatusDot" style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#94a3b8;"></span>
-          <span id="engineStatusText" style="color: #cbd5e1; font-weight:700; font-size:0.75rem;">Détection...</span>
+        <div class="stat-metric" id="engineStatusMetric" title="Moteur de tÃ©lÃ©chargement" style="border-left: 1px solid rgba(148,163,184,0.2); padding-left: 10px;">
+          <span id="engineStatusDot" style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#94a3b8;" aria-hidden="true"></span>
+          <span id="engineStatusText" style="color: #cbd5e1; font-weight:700; font-size:0.75rem;">DÃ©tection...</span>
         </div>
       </div>
 
-      <!-- Onglets & Lien retour YggDex -->
-      <div style="display: flex; align-items: center; gap: 10px;">
-        <nav class="nav-tabs">
-          <button class="tab-btn active" data-tab="downloads" onclick="switchTab('downloads')">
-            <span>📥</span> Téléchargements
+      <div class="header-nav-group">
+        <nav class="nav-tabs" role="tablist" aria-label="Navigation Torrent Studio">
+          <button type="button" role="tab" aria-selected="true" class="tab-btn active" data-tab="downloads" onclick="switchTab('downloads')">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>TÃ©lÃ©chargements</span>
             <span class="tab-badge" id="activeBadge">0</span>
           </button>
-          <button class="tab-btn" data-tab="add" onclick="switchTab('add')">
-            <span>➕</span> Ajouter
+          <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="add" onclick="switchTab('add')">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>Ajouter</span>
           </button>
         </nav>
 
         <a href="index.html" class="back-btn" title="Retourner au moteur de recherche YggDex">
-          <span>🏴‍☠️</span> YggDex Search
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>YggDex Search</span>
         </a>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- Bannière Mode Dégradé Web -->
     <div class="banner-mode" id="engineBanner">
       <div id="engineBannerText">
-        <strong>🌐 Mode Dégradé :</strong> Détection du moteur de téléchargement en cours...
+        <strong>Mode DÃ©gradÃ© :</strong> DÃ©tection du moteur de tÃ©lÃ©chargement en cours...
       </div>
     </div>
 
-    <!-- CARTE DE VALIDATION SI TORRENT PRÉ-SÉLECTIONNÉ DEPUIS YGGDEX -->
     <div class="preselected-card" id="preselectedCard" style="display: none;">
       <div class="preselected-header">
-        <span class="preselected-badge">⚡ Torrent Reçu de YggDex</span>
-        <span id="preselectedSize" style="font-weight: 700; color: #34d399;">-</span>
+        <span class="preselected-badge">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+          <span>Torrent ReÃ§u de YggDex</span>
+        </span>
+        <span id="preselectedSize" style="font-weight: 700; color: #34d399; font-family: var(--font-mono);">-</span>
       </div>
       <div>
         <div class="preselected-title" id="preselectedName">Nom du torrent</div>
         <div class="preselected-meta" id="preselectedMeta">
-          <span>Prêt à démarrer en 1 clic</span>
+          <span>PrÃªt Ã  dÃ©marrer en 1 clic</span>
         </div>
       </div>
       <div class="preselected-actions">
-        <button class="btn-validate" onclick="validatePreselectedTorrent()">
-          <span>▶</span> Démarrer dans Torrent Studio
+        <button type="button" class="btn-validate" onclick="validatePreselectedTorrent()">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+          <span>DÃ©marrer dans Torrent Studio</span>
         </button>
-        <a class="btn-validate" id="preselectedClientBtn" href="#" style="background: linear-gradient(135deg, #059669, #10b981); text-decoration: none;" title="Ouvrir directement dans Torrent Studio ou qBittorrent pour télécharger le film">
-          <span>🧲</span> Télécharger le film (Client Torrent)
+        <a class="btn-validate" id="preselectedClientBtn" href="#" style="background: linear-gradient(135deg, #0284c7, #0369a1);" title="Ouvrir directement dans Torrent Studio ou qBittorrent pour tÃ©lÃ©charger le film">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15-4-4 6.75-6.77a7.79 7.79 0 0 1 11 11L13 22l-4-4 6.39-6.36a2.14 2.14 0 0 0-3-3L6 15"></path><path d="m5 8 4 4"></path><path d="m12 15 4 4"></path></svg>
+          <span>TÃ©lÃ©charger le film (Client Torrent)</span>
         </a>
-        <button class="btn-cancel" onclick="dismissPreselectedTorrent()">
+        <button type="button" class="btn-cancel" onclick="dismissPreselectedTorrent()">
           Ignorer
         </button>
       </div>
     </div>
 
-    <!-- TAB 1: TÉLÉCHARGEMENTS -->
-    <section id="tab-downloads" class="tab-content active">
+    <!-- TAB 1: TÃ‰LÃ‰CHARGEMENTS -->
+    <section id="tab-downloads" class="tab-content active" role="tabpanel">
       <div class="section-header">
         <div class="section-title">
-          <h2>Mes Téléchargements</h2>
+          <h2>Mes TÃ©lÃ©chargements</h2>
           <p id="torrentsSummary">0 torrent actif</p>
         </div>
 
         <div class="controls-bar">
-          <div class="filter-pills">
-            <button class="filter-pill active" onclick="setFilter('all', this)">Tous</button>
-            <button class="filter-pill" onclick="setFilter('downloading', this)">En cours</button>
-            <button class="filter-pill" onclick="setFilter('finished', this)">Terminés</button>
+          <div class="filter-pills" role="group" aria-label="Filtrer les tÃ©lÃ©chargements">
+            <button type="button" class="filter-pill active" onclick="setFilter('all', this)">Tous</button>
+            <button type="button" class="filter-pill" onclick="setFilter('downloading', this)">En cours</button>
+            <button type="button" class="filter-pill" onclick="setFilter('finished', this)">TerminÃ©s</button>
           </div>
 
-          <button class="btn-validate" style="padding: 6px 14px; font-size: 0.82rem;" onclick="switchTab('add')">
-            ➕ Ajouter un magnet
+          <button type="button" class="btn-validate" style="padding: 0.45rem 0.9rem; font-size: 0.82rem; min-height: 38px;" onclick="switchTab('add')">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            <span>Ajouter un magnet</span>
           </button>
         </div>
       </div>
 
-      <!-- Liste des cartes de torrents -->
       <div class="torrent-list" id="torrentListContainer"></div>
 
-      <!-- État vide -->
       <div class="empty-box" id="emptyTorrentsBox">
-        <div class="empty-icon">📥</div>
-        <h3 style="color: #fff; font-size: 1.1rem;">Aucun torrent actif</h3>
-        <p>Sélectionnez un torrent sur <strong>YggDex</strong> ou collez un lien Magnet dans l'onglet <strong>Ajouter</strong> pour suivre la progression ici.</p>
+        <div class="empty-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+        </div>
+        <h3 style="color: #fff; font-size: 1.12rem; font-family: var(--font-display);">Aucun torrent actif</h3>
+        <p style="max-width: 520px;">SÃ©lectionnez un torrent sur <strong>YggDex</strong> ou collez un lien Magnet dans l'onglet <strong>Ajouter</strong> pour suivre la progression ici.</p>
       </div>
     </section>
 
     <!-- TAB 2: AJOUTER -->
-    <section id="tab-add" class="tab-content">
+    <section id="tab-add" class="tab-content" role="tabpanel">
       <div class="section-header">
         <div class="section-title">
           <h2>Ajouter un Torrent manuellement</h2>
-          <p>Mode dégradé Web : téléchargement direct dans le navigateur</p>
+          <p>Mode dÃ©gradÃ© Web : tÃ©lÃ©chargement direct dans le navigateur ou via Torrent Studio</p>
         </div>
       </div>
 
@@ -758,33 +909,44 @@
         </div>
 
         <div class="form-group">
-          <label>Dossier de destination :</label>
-          <input type="text" class="form-control" value="[Dossier Téléchargements par défaut du navigateur]" disabled style="opacity: 0.7; cursor: not-allowed;" />
-          <small style="color: var(--text-dim);">En mode web, le navigateur gère automatiquement la sauvegarde dans votre dossier Téléchargements.</small>
+          <label for="destPathPreview">Dossier de destination :</label>
+          <input id="destPathPreview" type="text" class="form-control" value="[Dossier TÃ©lÃ©chargements par dÃ©faut du navigateur]" disabled style="opacity: 0.72; cursor: not-allowed;" />
+          <small style="color: var(--text-muted);">En mode web, le navigateur gÃ¨re automatiquement la sauvegarde dans votre dossier TÃ©lÃ©chargements.</small>
         </div>
 
         <div>
-          <button class="btn-validate" onclick="addManualTorrent()">
-            🚀 Démarrer le téléchargement
+          <button type="button" class="btn-validate" onclick="addManualTorrent()">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+            <span>DÃ©marrer le tÃ©lÃ©chargement</span>
           </button>
         </div>
       </div>
     </section>
   </main>
 
-  <div class="toast" id="toast">Message</div>
+  <div class="toast" id="toast" role="status" aria-live="polite">Message</div>
 
   <script>
-    // État du moteur et de l'application
-    let engineMode = 'web'; // 'native' ou 'web'
-    let nativeApiBase = null; // 'http://127.0.0.1:5050' ou '/api/torrent-studio'
+    let engineMode = 'web';
+    let nativeApiBase = null;
     let nativeTorrents = [];
     let wtClient = null;
     let activeTorrents = [];
     let currentFilter = 'all';
     let preselectedTorrent = null;
 
-    // Initialisation du client WebTorrent (navigateur)
+    const SVG = {
+      folder: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>`,
+      download: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>`,
+      play: `<svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>`,
+      pause: `<svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>`,
+      trash: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>`,
+      magnet: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15-4-4 6.75-6.77a7.79 7.79 0 0 1 11 11L13 22l-4-4 6.39-6.36a2.14 2.14 0 0 0-3-3L6 15"></path><path d="m5 8 4 4"></path><path d="m12 15 4 4"></path></svg>`,
+      save: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>`,
+      users: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>`,
+      clock: `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>`
+    };
+
     try {
       if (typeof WebTorrent !== 'undefined') {
         wtClient = new WebTorrent({
@@ -802,7 +964,6 @@
       console.warn("WebTorrent init notice:", e);
     }
 
-    // Fonctions d'enregistrement de fichier dans le navigateur
     function triggerBrowserFileSave(url, filename) {
       const a = document.createElement('a');
       a.style.display = 'none';
@@ -820,9 +981,7 @@
       return (str || 'torrent').replace(/[/\\?%*:|"<>]/g, '_').trim();
     }
 
-    // Détection automatique du moteur natif Torrent Studio
     async function detectEngine() {
-      // 1. Tester via le pont server.py (si local sur port 7777)
       try {
         const res = await fetch('/api/torrent-studio/torrents', { signal: AbortSignal.timeout(1200) });
         if (res.ok) {
@@ -837,7 +996,6 @@
         }
       } catch (e) {}
 
-      // 2. Tester en direct l'API de TorrentStudio sur port 5050
       try {
         const res = await fetch('http://127.0.0.1:5050/api/torrents', { signal: AbortSignal.timeout(1200) });
         if (res.ok) {
@@ -849,7 +1007,6 @@
         }
       } catch (e) {}
 
-      // 3. Fallback Web autonome
       engineMode = 'web';
       updateEngineUI();
     }
@@ -865,11 +1022,11 @@
           dot.style.boxShadow = '0 0 8px #10b981';
         }
         if (text) {
-          text.textContent = '🟢 Moteur Natif';
+          text.textContent = 'Moteur Natif';
           text.style.color = '#34d399';
         }
         if (bannerText) {
-          bannerText.innerHTML = `<strong>🚀 Moteur Torrent Studio Natif Connecté :</strong> Vos torrents sont téléchargés à vitesse maximale via libtorrent directement dans votre dossier <code>Downloads</code> avec ouverture immédiate en 1 clic.`;
+          bannerText.innerHTML = `<strong>Moteur Torrent Studio Natif ConnectÃ© :</strong> Vos torrents sont tÃ©lÃ©chargÃ©s Ã  vitesse maximale via libtorrent directement dans votre dossier <code>Downloads</code> avec ouverture immÃ©diate en 1 clic.`;
         }
       } else {
         if (dot) {
@@ -877,16 +1034,15 @@
           dot.style.boxShadow = '0 0 8px #38bdf8';
         }
         if (text) {
-          text.textContent = '🌐 Mode Web';
+          text.textContent = 'Mode Web';
           text.style.color = '#38bdf8';
         }
         if (bannerText) {
-          bannerText.innerHTML = `<strong>💡 Mode Web :</strong> Pour télécharger vos films ou médias complets (.mkv, .mp4), lancez votre application <strong>Torrent Studio</strong> locale ou cliquez sur <strong>Télécharger le film (Client)</strong> pour lancer le téléchargement dans qBittorrent / Torrent Studio.`;
+          bannerText.innerHTML = `<strong>Mode Web :</strong> Pour tÃ©lÃ©charger vos films ou mÃ©dias complets (.mkv, .mp4), lancez votre application <strong>Torrent Studio</strong> locale ou cliquez sur <strong>TÃ©lÃ©charger le film (Client)</strong> pour lancer le tÃ©lÃ©chargement dans qBittorrent / Torrent Studio.`;
         }
       }
     }
 
-    // Charger les torrents sauvegardés dans localStorage (pour le mode Web)
     function loadSavedTorrents() {
       try {
         const saved = localStorage.getItem('yggdex_studio_torrents');
@@ -912,7 +1068,6 @@
       setInterval(updateTick, 1000);
     }
 
-    // Vérifier si un torrent a été transmis via l'URL depuis YggDex (?magnet=...&name=...)
     function checkUrlParams() {
       const params = new URLSearchParams(window.location.search);
       const magnet = params.get('magnet');
@@ -930,6 +1085,8 @@
 
         document.getElementById('preselectedName').textContent = name;
         document.getElementById('preselectedSize').textContent = size ? `Taille : ${size}` : '';
+        const clientBtn = document.getElementById('preselectedClientBtn');
+        if (clientBtn) clientBtn.href = magnet;
         document.getElementById('preselectedCard').style.display = 'flex';
       }
     }
@@ -952,7 +1109,7 @@
         await addTorrentToNative(magnet, name);
       } else {
         addTorrentToManager(magnet, name, size, hash);
-        showToast("🚀 Téléchargement démarré dans le navigateur !");
+        showToast("TÃ©lÃ©chargement dÃ©marrÃ© dans le navigateur !");
       }
     }
 
@@ -973,15 +1130,14 @@
       switchTab('downloads');
 
       if (engineMode === 'native') {
-        await addTorrentToNative(val, "Téléchargement #" + (nativeTorrents.length + 1));
+        await addTorrentToNative(val, "TÃ©lÃ©chargement #" + (nativeTorrents.length + 1));
       } else {
         const hash = extractHashFromMagnet(val);
-        addTorrentToManager(val, "Téléchargement #" + (activeTorrents.length + 1), "Taille inconnue", hash);
-        showToast("Torrent ajouté !");
+        addTorrentToManager(val, "TÃ©lÃ©chargement #" + (activeTorrents.length + 1), "Taille inconnue", hash);
+        showToast("Torrent ajoutÃ© !");
       }
     }
 
-    // Ajout vers le moteur natif Torrent Studio
     async function addTorrentToNative(magnet, name) {
       try {
         let url = (nativeApiBase === 'http://127.0.0.1:5050')
@@ -994,17 +1150,16 @@
         });
         const d = await res.json();
         if (d.success || d.torrent) {
-          showToast(`🚀 Téléchargement lancé dans Torrent Studio : ${name}`);
+          showToast(`TÃ©lÃ©chargement lancÃ© dans Torrent Studio : ${name}`);
           fetchNativeTorrents();
         } else {
-          showToast(`Erreur : ${d.error || 'Impossible d\'ajouter le torrent'}`);
+          showToast(`Erreur : ${d.error || "Impossible d'ajouter le torrent"}`);
         }
       } catch (err) {
         showToast(`Erreur moteur natif : ${err.message}`);
       }
     }
 
-    // Récupération des torrents du moteur natif
     async function fetchNativeTorrents() {
       if (engineMode !== 'native') return;
       try {
@@ -1019,7 +1174,6 @@
       } catch (e) {}
     }
 
-    // Rendu des torrents du moteur natif
     function renderNativeTorrentsList(data) {
       const container = document.getElementById('torrentListContainer');
       const emptyBox = document.getElementById('emptyTorrentsBox');
@@ -1053,18 +1207,18 @@
         const isPaused = t.state === 'paused';
 
         let badgeClass = 'badge-downloading';
-        let badgeText = 'Téléchargement';
-        if (t.state === 'metadata') { badgeClass = 'badge-connecting'; badgeText = 'Métadonnées...'; }
+        let badgeText = 'TÃ©lÃ©chargement';
+        if (t.state === 'metadata') { badgeClass = 'badge-connecting'; badgeText = 'MÃ©tadonnÃ©es...'; }
         else if (t.state === 'seeding') { badgeClass = 'badge-finished'; badgeText = 'En partage (Seed)'; }
-        else if (isFinished) { badgeClass = 'badge-finished'; badgeText = 'Terminé'; }
+        else if (isFinished) { badgeClass = 'badge-finished'; badgeText = 'TerminÃ©'; }
         else if (isPaused) { badgeClass = 'badge-paused'; badgeText = 'En pause'; }
 
         return `
           <div class="torrent-card" data-hash="${t.hash}">
             <div class="card-top">
               <div class="torrent-info">
-                <div class="torrent-icon">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <div class="torrent-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
                     <polyline points="14 2 14 8 20 8"></polyline>
                   </svg>
@@ -1073,8 +1227,8 @@
                   <span class="torrent-name" title="${escapeHtml(t.name)}">${escapeHtml(t.name)}</span>
                   <div class="torrent-meta">
                     <span>${formatBytes(t.total_done || 0)} / ${formatBytes(t.total_size || 0)}</span>
-                    <span>•</span>
-                    <span title="${escapeHtml(t.save_path || '')}">📁 ${escapeHtml(t.save_path || 'Téléchargements')}</span>
+                    <span>&bull;</span>
+                    <span title="${escapeHtml(t.save_path || '')}">${SVG.folder} ${escapeHtml(t.save_path || 'TÃ©lÃ©chargements')}</span>
                   </div>
                 </div>
               </div>
@@ -1090,36 +1244,36 @@
               <div class="progress-stats">
                 <div class="progress-left">
                   <span class="progress-percent">${percent}%</span>
-                  <span class="speed-down">↓ ${formatSpeed(t.download_rate || 0)}</span>
-                  <span class="speed-up">↑ ${formatSpeed(t.upload_rate || 0)}</span>
+                  <span class="speed-down">â†“ ${formatSpeed(t.download_rate || 0)}</span>
+                  <span class="speed-up">â†‘ ${formatSpeed(t.upload_rate || 0)}</span>
                 </div>
                 <div class="progress-right">
-                  <span class="peers-count">🌱 ${t.num_seeds || 0} seeds (${t.num_peers || 0} pairs)</span>
-                  ${t.eta_seconds ? `<span>⏱ ${formatEta(t.eta_seconds)}</span>` : ''}
+                  <span class="peers-count">${SVG.users} ${t.num_seeds || 0} seeds (${t.num_peers || 0} pairs)</span>
+                  ${t.eta_seconds ? `<span>${SVG.clock} ${formatEta(t.eta_seconds)}</span>` : ''}
                 </div>
               </div>
             </div>
 
             <div class="card-bottom">
-              <div style="font-size: 0.78rem; color: #64748b;">
+              <div style="font-size: 0.78rem; color: var(--text-muted); font-family: var(--font-mono);">
                 Hash : <code>${(t.hash || '').substring(0, 14)}...</code>
               </div>
 
               <div class="card-actions-right">
                 ${isFinished ? `
-                  <button class="btn-sm btn-save-files" onclick="openNativeFolder('${escapeHtml(t.save_path || '')}', '${escapeHtml(t.name || '')}')" title="Ouvrir le fichier dans l'Explorateur Windows">
-                    📂 Ouvrir le fichier
+                  <button type="button" class="btn-sm btn-save-files" onclick="openNativeFolder('${escapeHtml(t.save_path || '')}', '${escapeHtml(t.name || '')}')" title="Ouvrir le fichier dans l'Explorateur Windows">
+                    ${SVG.folder} <span>Ouvrir le fichier</span>
                   </button>
-                  <button class="btn-sm btn-save-files" onclick="downloadNativeFile('${escapeHtml(t.name || '')}', '${escapeHtml(t.save_path || '')}')" title="Télécharger le fichier dans le navigateur">
-                    📥 Télécharger navigateur
+                  <button type="button" class="btn-sm btn-save-files" onclick="downloadNativeFile('${escapeHtml(t.name || '')}', '${escapeHtml(t.save_path || '')}')" title="TÃ©lÃ©charger le fichier dans le navigateur">
+                    ${SVG.download} <span>TÃ©lÃ©charger navigateur</span>
                   </button>
                 ` : `
-                  <button class="btn-sm btn-action-pause" onclick="nativeTorrentAction('${t.hash}', '${isPaused ? 'resume' : 'pause'}')">
-                    ${isPaused ? '▶ Reprendre' : '⏸ Pause'}
+                  <button type="button" class="btn-sm btn-action-pause" onclick="nativeTorrentAction('${t.hash}', '${isPaused ? 'resume' : 'pause'}')">
+                    ${isPaused ? `${SVG.play} <span>Reprendre</span>` : `${SVG.pause} <span>Pause</span>`}
                   </button>
                 `}
-                <button class="btn-sm btn-action-del" onclick="nativeTorrentAction('${t.hash}', 'delete')">
-                  🗑 Supprimer
+                <button type="button" class="btn-sm btn-action-del" onclick="nativeTorrentAction('${t.hash}', 'delete')">
+                  ${SVG.trash} <span>Supprimer</span>
                 </button>
               </div>
             </div>
@@ -1128,7 +1282,6 @@
       }).join('');
     }
 
-    // Actions moteur natif
     async function nativeTorrentAction(hash, action) {
       try {
         let url = (nativeApiBase === 'http://127.0.0.1:5050')
@@ -1152,11 +1305,11 @@
         });
         const d = await res.json();
         if (d.success) {
-          showToast("📂 Dossier ouvert dans l'Explorateur Windows !");
+          showToast("Dossier ouvert dans l'Explorateur Windows !");
         } else {
           showToast("Impossible d'ouvrir le dossier.");
         }
-      } catch(e) {
+      } catch (e) {
         showToast("Explorateur indisponible en mode web distant.");
       }
     }
@@ -1164,14 +1317,13 @@
     function downloadNativeFile(torrentName, savePath) {
       const url = `/api/torrent-studio/file?name=${encodeURIComponent(torrentName)}&path=${encodeURIComponent(savePath || '')}`;
       triggerBrowserFileSave(url, torrentName);
-      showToast("📥 Téléchargement lancé dans le navigateur !");
+      showToast("TÃ©lÃ©chargement lancÃ© dans le navigateur !");
     }
 
-    // Mode Web : ajout d'un torrent dans le client navigateur
     function addTorrentToManager(magnet, name, sizeStr, hash) {
       const existing = activeTorrents.find(t => t.hash === hash);
       if (existing) {
-        showToast("Ce torrent est déjà dans votre liste.");
+        showToast("Ce torrent est dÃ©jÃ  dans votre liste.");
         return;
       }
 
@@ -1222,7 +1374,7 @@
             torrent.on('done', () => {
               item.progress = 1.0;
               item.state = 'finished';
-              showToast(`✔ Téléchargement terminé : ${item.name}`);
+              showToast(`TÃ©lÃ©chargement terminÃ© : ${item.name}`);
               autoTriggerWebDownload(item);
               saveTorrents();
             });
@@ -1233,7 +1385,6 @@
       }
     }
 
-    // DÉCLENCHEMENT DU TÉLÉCHARGEMENT DANS LE NAVIGATEUR (Fichiers médias réels uniquement)
     function autoTriggerWebDownload(item) {
       if (item.downloadTriggered) return;
       if (item.wtTorrent && item.wtTorrent.files && item.wtTorrent.files.length > 0) {
@@ -1246,7 +1397,7 @@
             }
           });
         }
-        showToast(`📥 Fichier média envoyé vers votre navigateur : ${item.name}`);
+        showToast(`Fichier mÃ©dia envoyÃ© vers votre navigateur : ${item.name}`);
       }
     }
 
@@ -1261,7 +1412,6 @@
       return val * 1024 * 1024;
     }
 
-    // Boucle de mise à jour temps réel
     function updateTick() {
       if (engineMode === 'native') {
         fetchNativeTorrents();
@@ -1309,15 +1459,15 @@
 
           if (fill) fill.style.width = `${percentVal}%`;
           if (pct) pct.textContent = `${percentVal}%`;
-          if (spdDown) spdDown.textContent = `↓ ${formatSpeed(t.speedDown)}`;
-          if (spdUp) spdUp.textContent = `↑ ${formatSpeed(t.speedUp)}`;
-          if (peers) peers.textContent = `🌱 ${t.peers} pairs`;
+          if (spdDown) spdDown.textContent = `â†“ ${formatSpeed(t.speedDown)}`;
+          if (spdUp) spdUp.textContent = `â†‘ ${formatSpeed(t.speedUp)}`;
+          if (peers) peers.innerHTML = `${SVG.users} ${t.peers} pairs`;
 
           if (t.state === 'finished') {
             const badge = card.querySelector('.status-badge');
             if (badge) {
               badge.className = 'status-badge badge-finished';
-              badge.textContent = 'Terminé';
+              badge.textContent = 'TerminÃ©';
             }
           }
         }
@@ -1350,14 +1500,14 @@
       container.innerHTML = filtered.map(t => {
         const percent = (t.progress * 100).toFixed(1);
         let badgeClass = 'badge-downloading';
-        let badgeText = 'Téléchargement';
+        let badgeText = 'TÃ©lÃ©chargement';
 
         if (t.state === 'connecting') {
           badgeClass = 'badge-connecting';
           badgeText = 'Connexion aux pairs...';
         } else if (t.state === 'finished') {
           badgeClass = 'badge-finished';
-          badgeText = 'Terminé';
+          badgeText = 'TerminÃ©';
         } else if (t.state === 'paused') {
           badgeClass = 'badge-paused';
           badgeText = 'En pause';
@@ -1367,8 +1517,8 @@
           <div class="torrent-card" data-hash="${t.hash}">
             <div class="card-top">
               <div class="torrent-info">
-                <div class="torrent-icon">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <div class="torrent-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
                     <polyline points="14 2 14 8 20 8"></polyline>
                   </svg>
@@ -1376,9 +1526,9 @@
                 <div class="torrent-details">
                   <span class="torrent-name" title="${escapeHtml(t.name)}">${escapeHtml(t.name)}</span>
                   <div class="torrent-meta">
-                    <span>${t.sizeFormatted || 'Taille calculée'}</span>
-                    <span>•</span>
-                    <span style="color: #64748b;">Navigateur Web</span>
+                    <span>${t.sizeFormatted || 'Taille calculÃ©e'}</span>
+                    <span>&bull;</span>
+                    <span style="color: var(--text-muted);">Navigateur Web</span>
                   </div>
                 </div>
               </div>
@@ -1394,34 +1544,34 @@
               <div class="progress-stats">
                 <div class="progress-left">
                   <span class="progress-percent">${percent}%</span>
-                  <span class="speed-down">↓ ${formatSpeed(t.speedDown)}</span>
-                  <span class="speed-up">↑ ${formatSpeed(t.speedUp)}</span>
+                  <span class="speed-down">â†“ ${formatSpeed(t.speedDown)}</span>
+                  <span class="speed-up">â†‘ ${formatSpeed(t.speedUp)}</span>
                 </div>
                 <div class="progress-right">
-                  <span class="peers-count">🌱 ${t.peers} pairs</span>
+                  <span class="peers-count">${SVG.users} ${t.peers} pairs</span>
                 </div>
               </div>
             </div>
 
             <div class="card-bottom">
-              <div style="font-size: 0.78rem; color: #64748b;">
+              <div style="font-size: 0.78rem; color: var(--text-muted); font-family: var(--font-mono);">
                 Hash : <code>${t.hash.substring(0, 14)}...</code>
               </div>
 
               <div class="card-actions-right">
-                <a class="btn-sm btn-save-files" href="${t.magnet}" title="Ouvrir dans votre client torrent pour télécharger le film complet sur votre disque">
-                  🧲 Télécharger le film (Client)
+                <a class="btn-sm btn-save-files" href="${t.magnet}" title="Ouvrir dans votre client torrent pour tÃ©lÃ©charger le film complet sur votre disque">
+                  ${SVG.magnet} <span>TÃ©lÃ©charger le film (Client)</span>
                 </a>
-                <button class="btn-sm btn-save-files" onclick="downloadTorrentFile('${t.hash}', '${escapeHtml(t.name)}')" title="Télécharger le fichier .torrent">
-                  📥 .Torrent
+                <button type="button" class="btn-sm btn-save-files" onclick="downloadTorrentFile('${t.hash}', '${escapeHtml(t.name)}')" title="TÃ©lÃ©charger le fichier .torrent">
+                  ${SVG.download} <span>.Torrent</span>
                 </button>
                 ${t.state === 'finished' ? `
-                  <button class="btn-sm btn-save-files" onclick="saveCompletedFiles('${t.hash}')" title="Sauvegarder le fichier vidéo sur le disque">
-                    💾 Sauvegarder média
+                  <button type="button" class="btn-sm btn-save-files" onclick="saveCompletedFiles('${t.hash}')" title="Sauvegarder le fichier vidÃ©o sur le disque">
+                    ${SVG.save} <span>Sauvegarder mÃ©dia</span>
                   </button>
                 ` : ''}
-                <button class="btn-sm btn-action-del" onclick="deleteTorrent('${t.hash}')">
-                  🗑 Supprimer
+                <button type="button" class="btn-sm btn-action-del" onclick="deleteTorrent('${t.hash}')">
+                  ${SVG.trash} <span>Supprimer</span>
                 </button>
               </div>
             </div>
@@ -1435,12 +1585,12 @@
       if (!t) return;
       if (t.state === 'paused') {
         t.state = 'downloading';
-        showToast("Téléchargement repris.");
+        showToast("TÃ©lÃ©chargement repris.");
       } else {
         t.state = 'paused';
         t.speedDown = 0;
         t.speedUp = 0;
-        showToast("Téléchargement mis en pause.");
+        showToast("TÃ©lÃ©chargement mis en pause.");
       }
       saveTorrents();
       renderTorrentsList();
@@ -1456,7 +1606,7 @@
         activeTorrents.splice(idx, 1);
         saveTorrents();
         renderTorrentsList();
-        showToast("Torrent supprimé.");
+        showToast("Torrent supprimÃ©.");
       }
     }
 
@@ -1469,7 +1619,7 @@
     function downloadTorrentFile(hash, name) {
       const clean = cleanFileName(name);
       triggerBrowserFileSave(`https://itorrents.org/torrent/${hash.toUpperCase()}.torrent`, `${clean}.torrent`);
-      showToast("📥 Téléchargement du .torrent lancé !");
+      showToast("TÃ©lÃ©chargement du .torrent lancÃ© !");
     }
 
     function setFilter(filter, btn) {
@@ -1481,12 +1631,14 @@
     }
 
     function switchTab(tabId) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const isActive = b.getAttribute('data-tab') === tabId;
+        b.classList.toggle('active', isActive);
+        b.setAttribute('aria-selected', String(isActive));
+      });
       document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
 
-      const btn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
       const content = document.getElementById(`tab-${tabId}`);
-      if (btn) btn.classList.add('active');
       if (content) content.classList.add('active');
     }
 
